@@ -1,0 +1,17 @@
+# Wasp
+.wasp/
+node_modules/
+
+# Build
+dist/
+build/
+.env
+
+# DB
+*.db
+*.db-journal
+
+# IDE
+.vscode/
+.idea/
+.DS_Store

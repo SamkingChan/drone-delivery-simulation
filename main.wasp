@@ -1,0 +1,39 @@
+app droneDelivery {
+  wasp: {
+    version: "^0.21.1"
+  },
+  title: "Drone Delivery Simulation",
+  client: {
+    rootComponent: import App from "@src/App"
+  }
+}
+
+route DashboardRoute { path: "/", to: DashboardPage }
+page DashboardPage {
+  component: import DashboardPage from "@src/DashboardPage"
+}
+
+query getPendingOrders {
+  fn: import { getPendingOrders } from "@src/queries",
+  entities: [Order]
+}
+
+query getActiveDisasters {
+  fn: import { getActiveDisasters } from "@src/queries",
+  entities: [DisasterSimulation]
+}
+
+action createOrder {
+  fn: import { createOrder } from "@src/actions",
+  entities: [Order]
+}
+
+action updateOrderStatus {
+  fn: import { updateOrderStatus } from "@src/actions",
+  entities: [Order]
+}
+
+action toggleDisaster {
+  fn: import { toggleDisaster } from "@src/actions",
+  entities: [DisasterSimulation]
+}

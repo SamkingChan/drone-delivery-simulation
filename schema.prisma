@@ -1,0 +1,33 @@
+datasource db {
+  provider = "sqlite"
+  url      = env("DATABASE_URL")
+}
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+model Order {
+  id             String   @id @default(uuid())
+  status         String   @default("PENDING_AT_PHARMACY") // PENDING_AT_PHARMACY, LOADING, EN_ROUTE, DELIVERING, RETURNING, COMPLETED
+  patientAddress String
+  medicineName   String
+  createdAt      DateTime @default(now())
+}
+
+model DisasterSimulation {
+  id        String  @id @default(uuid())
+  type      String  // WIND_GUST, HEAVY_RAIN, BIRD_FLOCK
+  isActive  Boolean @default(false)
+  intensity Float   @default(1.0)
+  locationX Float
+  locationY Float
+  locationZ Float
+  radius    Float   @default(100.0)
+}
+
+model SystemState {
+  id    String @id @default(uuid())
+  key   String @unique
+  value String
+}

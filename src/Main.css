@@ -1,0 +1,11 @@
+@import "tailwindcss";
+
+html, body, #root {
+  margin: 0;
+  padding: 0;
+  width: 100vw;
+  height: 100vh;
+  background-color: #050510 !important;
+  overflow: hidden;
+  color: white;
+}
