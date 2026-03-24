@@ -2,7 +2,7 @@ app droneDelivery {
   wasp: {
     version: "^0.21.1"
   },
-  title: "Drone Delivery Simulation",
+  title: "AI Precision Logistics Simulator",
   client: {
     rootComponent: import App from "@src/App"
   }
@@ -13,16 +13,18 @@ page DashboardPage {
   component: import DashboardPage from "@src/DashboardPage"
 }
 
-query getPendingOrders {
-  fn: import { getPendingOrders } from "@src/queries",
+// --- Queries ---
+query getAllOrders {
+  fn: import { getAllOrders } from "@src/queries",
   entities: [Order]
 }
 
-query getActiveDisasters {
-  fn: import { getActiveDisasters } from "@src/queries",
-  entities: [DisasterSimulation]
+query getSystemConfig {
+  fn: import { getSystemConfig } from "@src/queries",
+  entities: [SystemConfig]
 }
 
+// --- Actions ---
 action createOrder {
   fn: import { createOrder } from "@src/actions",
   entities: [Order]
@@ -33,7 +35,7 @@ action updateOrderStatus {
   entities: [Order]
 }
 
-action toggleDisaster {
-  fn: import { toggleDisaster } from "@src/actions",
-  entities: [DisasterSimulation]
+action updateSystemConfig {
+  fn: import { updateSystemConfig } from "@src/actions",
+  entities: [SystemConfig]
 }

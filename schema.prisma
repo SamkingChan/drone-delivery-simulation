@@ -9,25 +9,24 @@ generator client {
 
 model Order {
   id             String   @id @default(uuid())
-  status         String   @default("PENDING_AT_PHARMACY") // PENDING_AT_PHARMACY, LOADING, EN_ROUTE, DELIVERING, RETURNING, COMPLETED
+  status         String   @default("PENDING") // PENDING, PROCESSING, EN_ROUTE, DELIVERED, COMPLETED
   patientAddress String
   medicineName   String
+  
+  // 动态配送字段
+  targetBuildingIndex Int      @default(0)
+  targetFloor         Int      @default(1)
+  targetX             Float    @default(0)
+  targetY             Float    @default(0)
+  targetZ             Float    @default(0)
+  
   createdAt      DateTime @default(now())
+  updatedAt      DateTime @updatedAt
 }
 
-model DisasterSimulation {
-  id        String  @id @default(uuid())
-  type      String  // WIND_GUST, HEAVY_RAIN, BIRD_FLOCK
-  isActive  Boolean @default(false)
-  intensity Float   @default(1.0)
-  locationX Float
-  locationY Float
-  locationZ Float
-  radius    Float   @default(100.0)
-}
-
-model SystemState {
-  id    String @id @default(uuid())
-  key   String @unique
-  value String
+model SystemConfig {
+  id            String  @id @default(uuid())
+  weatherType   String  @default("CLEAR") // CLEAR, RAIN, STORM
+  windStrength  Float   @default(0.0)
+  dayNightCycle Float   @default(12.0) // 0-24
 }

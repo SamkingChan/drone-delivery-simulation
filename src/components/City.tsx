@@ -2,12 +2,12 @@ import React, { useMemo } from 'react';
 import { Box } from '@react-three/drei';
 import { Tree } from './Tree';
 
-function Building({ position, args, color }: { position: [number, number, number], args: [number, number, number], color: string }) {
+function Building({ position, args, color, index }: { position: [number, number, number], args: [number, number, number], color: string, index: number }) {
   const floorHeight = 3.5;
   const numFloors = Math.floor(args[1] / floorHeight);
 
   const floors = useMemo(() => {
-    const floorItems: any[] = [];
+    const floorItems: React.ReactElement[] = [];
     for (let i = 0; i < numFloors; i++) {
       floorItems.push(
         <group key={i} position={[0, (i * floorHeight) - args[1]/2 + floorHeight/2, 0]}>
@@ -29,7 +29,7 @@ function Building({ position, args, color }: { position: [number, number, number
   }, [numFloors, args, color]);
 
   return (
-    <group position={position}>
+    <group position={position} name={`BUILDING_${index}`}>
       {floors}
       <Box args={[args[0], 0.5, args[2]]} position={[0, (numFloors * floorHeight) - args[1]/2 + 0.25, 0]}>
         <meshStandardMaterial color="#333" />
@@ -44,8 +44,9 @@ export function City() {
   const gridCount = 8;    
 
   const elements = useMemo(() => {
-    const items: any[] = [];
+    const items: React.ReactElement[] = [];
     const colors = ["#7f8c8d", "#95a5a6", "#bdc3c7", "#707b7c"];
+    let bIndex = 0;
 
     for (let i = -2; i < gridCount - 2; i++) {
       for (let j = -2; j < gridCount - 2; j++) {
@@ -87,6 +88,7 @@ export function City() {
           items.push(
             <Building 
               key={`build-${i}-${j}`} 
+              index={bIndex++}
               position={[blockX, height/2, blockZ]} 
               args={[18, height, 18]} 
               color={colors[Math.floor(Math.random() * colors.length)]} 
